@@ -201,8 +201,11 @@ const filtered = allPosts.filter(
 Use the `render()` function from `astro:content` to get the `Content` component for markdown rendering:
 
 ```astro
-import {render} from 'astro:content'; const {Content} = await render(entry); // In
-template:
+---
+import { render } from 'astro:content';
+const { Content } = await render(entry);
+---
+
 <Content />
 ```
 

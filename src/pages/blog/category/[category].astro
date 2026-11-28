@@ -92,39 +92,33 @@ const { title, description } = generateCategoryPageMeta(displayCategory);
 
     <section class={listing['items-container']}>
       <div class={listing['resouce-items']}>
-        {
-          paginated.map(post => {
-            const hero = getHero(post);
-            const excerpt = getExcerpt(post);
-            const dateLabel = post.date
-              ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
-              : null;
-            return (
-              <PostCard
-                href={`/blog/${post.slug}/`}
-                title={post.data.title}
-                hero={hero}
-                alt={post.data.heroAlt ?? post.data.title}
-                category={getCategory(post)}
-                dateLabel={dateLabel}
-                excerpt={excerpt}
-              />
-            );
-          })
-        }
+        {paginated.map(post => {
+          const hero = getHero(post);
+          const excerpt = getExcerpt(post);
+          const dateLabel = post.date
+            ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
+            : null;
+          return (
+            <PostCard
+              href={`/blog/${post.slug}/`}
+              title={post.data.title}
+              hero={hero}
+              alt={post.data.heroAlt ?? post.data.title}
+              category={getCategory(post)}
+              dateLabel={dateLabel}
+              excerpt={excerpt}
+            />
+          );
+        })}
 
-        {
-          filtered.length === 0 && (
-            <p style='opacity:.8;'>Tidak ada artikel dalam kategori ini.</p>
-          )
-        }
+        {filtered.length === 0 && (
+          <p style='opacity:.8;'>Tidak ada artikel dalam kategori ini.</p>
+        )}
       </div>
     </section>
-    {
-      filtered.length > pageSize && (
-        <Pagination page={page} totalPages={totalPages} pageHref={pageHref} />
-      )
-    }
+    {filtered.length > pageSize && (
+      <Pagination page={page} totalPages={totalPages} pageHref={pageHref} />
+    )}
   </div>
 
   <ScrollTopButton />

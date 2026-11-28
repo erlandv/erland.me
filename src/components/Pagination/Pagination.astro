@@ -86,69 +86,51 @@ const mobileHideIdx = (() => {
     <Icon name='arrowLeft' class={styles.iconSvg} />
   </a>
 
-  {
-    /* First Page Link - Always shown if current window doesn't start at page 1 */
-  }
-  {
-    windowPages[0] > 1 && (
-      <a href={pageHref(1)} class={styles['page-link']}>
-        1
-      </a>
-    )
-  }
+  {/* First Page Link - Always shown if current window doesn't start at page 1 */}
+  {windowPages[0] > 1 && (
+    <a href={pageHref(1)} class={styles['page-link']}>
+      1
+    </a>
+  )}
 
-  {
-    /* Leading Ellipsis - Indicates skipped pages between first page and window */
-  }
-  {
-    showLeadingEllipsis && (
-      <span class={styles.ellipsis} aria-hidden='true'>
-        …
-      </span>
-    )
-  }
+  {/* Leading Ellipsis - Indicates skipped pages between first page and window */}
+  {showLeadingEllipsis && (
+    <span class={styles.ellipsis} aria-hidden='true'>
+      …
+    </span>
+  )}
 
   {/* Page Number Window - Shows 4 page numbers on desktop, 2 on mobile */}
-  {
-    windowPages.map((n, idx) => {
-      const active = n === page;
-      return (
-        <a
-          href={pageHref(n)}
-          aria-current={active ? 'page' : undefined}
-          class:list={[
-            styles['page-link'],
-            active && styles.active,
-            mobileHideIdx.has(idx) && styles.mobileHide,
-          ]}
-        >
-          {n}
-        </a>
-      );
-    })
-  }
-
-  {
-    /* Trailing Ellipsis - Indicates skipped pages between window and last page */
-  }
-  {
-    showTrailingEllipsis && (
-      <span class={styles.ellipsis} aria-hidden='true'>
-        …
-      </span>
-    )
-  }
-
-  {
-    /* Last Page Link - Always shown if current window doesn't reach last page */
-  }
-  {
-    windowPages[windowPages.length - 1] < totalPages && (
-      <a href={pageHref(totalPages)} class={styles['page-link']}>
-        {totalPages}
+  {windowPages.map((n, idx) => {
+    const active = n === page;
+    return (
+      <a
+        href={pageHref(n)}
+        aria-current={active ? 'page' : undefined}
+        class:list={[
+          styles['page-link'],
+          active && styles.active,
+          mobileHideIdx.has(idx) && styles.mobileHide,
+        ]}
+      >
+        {n}
       </a>
-    )
-  }
+    );
+  })}
+
+  {/* Trailing Ellipsis - Indicates skipped pages between window and last page */}
+  {showTrailingEllipsis && (
+    <span class={styles.ellipsis} aria-hidden='true'>
+      …
+    </span>
+  )}
+
+  {/* Last Page Link - Always shown if current window doesn't reach last page */}
+  {windowPages[windowPages.length - 1] < totalPages && (
+    <a href={pageHref(totalPages)} class={styles['page-link']}>
+      {totalPages}
+    </a>
+  )}
 
   <!-- Next Page Button - Disabled on last page -->
   <a

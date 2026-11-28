@@ -108,11 +108,10 @@ export default [
   },
 
   // Astro files config
-  ...astroPlugin.configs.recommended,
+  ...astroPlugin.configs['flat/recommended'],
   {
     files: ['**/*.astro'],
     languageOptions: {
-      parser: (astroPlugin as any).parser,
       parserOptions: {
         parser: tsParser,
         extraFileExtensions: ['.astro'],
@@ -126,7 +125,6 @@ export default [
       'astro/no-deprecated-astro-fetchcontent': 'error',
       'astro/no-deprecated-astro-resolve': 'error',
       'astro/no-deprecated-getentrybyslug': 'error',
-      'astro/valid-compile': 'error',
 
       // Relax rules for inline scripts (often minified/generated)
       'prefer-const': 'off',

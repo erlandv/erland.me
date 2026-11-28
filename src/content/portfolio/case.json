@@ -1,0 +1,15 @@
+{
+  "title": "Case Astro Theme",
+  "category": "personal-projects",
+  "desc": "Case is a case-study-first portfolio theme for Astro designed for engineers and technical professionals who want to showcase their thinking, trade-offs, and measurable impact rather than just screenshots and tech lists. Every project is structured around a clear problem-to-solution narrative, paired with ADR-style Decision Records to document architectural choices and outcomes.\n\nBuilt with Astro 5, TypeScript, MDX, and lightweight plain CSS, the theme includes seven purpose-built content collections (Projects, Decisions, Journey, Writing, Speaking, Tools, and Testimonials), light/dark mode support, type-safe environment configuration, Sharp image optimization, and comprehensive documentation for quick setup and customization.",
+  "highlights": [
+    "Built a case-study-first portfolio theme using Astro 5, TypeScript, MDX, and plain CSS",
+    "Structured project narratives (problem, constraints, approach, decisions, and measurable outcomes)",
+    "Built-in ADR-style Decision Records with trade-off analysis and tag-based filtering",
+    "Seven typed Content Collections for Projects, Decisions, Journey, Writing (auto-TOC), Speaking, Tools, and Testimonials",
+    "Light and dark mode support, type-safe astro:env configuration, Sharp image optimization, and automatic sitemap generation",
+    "Complete documentation and starter templates for rapid setup and customization"
+  ],
+  "tech": ["Astro", "TypeScript", "MDX", "CSS", "Node.js"],
+  "order": 3
+}

@@ -21,8 +21,10 @@ const { project } = Astro.props;
   {/* Category Icon */}
   <div class={pf['single-projects-category']}>
     <div
-      class={pf['projects-category-image-container'] +
-        (project.extraImageClass ? ' ' + project.extraImageClass : '')}
+      class={
+        pf['projects-category-image-container'] +
+        (project.extraImageClass ? ' ' + project.extraImageClass : '')
+      }
     >
       <Icon name={project.icon} class={pf['projects-category-image']} />
     </div>
@@ -45,13 +47,11 @@ const { project } = Astro.props;
           chips['chips-container-small-width'],
         ]}
       >
-        {
-          project.tags.map(tag => (
-            <div class:list={[chips['single-chip'], chips['small-chip']]}>
-              {tag}
-            </div>
-          ))
-        }
+        {project.tags.map(tag => (
+          <div class:list={[chips['single-chip'], chips['small-chip']]}>
+            {tag}
+          </div>
+        ))}
       </div>
     </div>
   </div>

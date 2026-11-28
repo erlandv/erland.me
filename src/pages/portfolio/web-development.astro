@@ -27,16 +27,14 @@ const projects = await getProjectsByCategory('web-development');
     <h1>Web Development</h1>
     <section class={listing['items-container']}>
       <div class={listing['resouce-items']}>
-        {
-          projects.map((project: ProjectData) => (
-            <Project
-              title={project.title}
-              desc={project.desc}
-              highlights={project.highlights}
-              tech={project.tech}
-            />
-          ))
-        }
+        {projects.map((project: ProjectData) => (
+          <Project
+            title={project.title}
+            desc={project.desc}
+            highlights={project.highlights}
+            tech={project.tech}
+          />
+        ))}
       </div>
     </section>
   </div>

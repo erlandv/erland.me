@@ -66,6 +66,7 @@ export function addUTMParams(baseUrl: string, params: UTMParams): string {
   } catch (error) {
     throw new Error(
       `Invalid URL provided to addUTMParams: ${baseUrl}. Error: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      { cause: error },
     );
   }
 }

@@ -94,12 +94,12 @@ const { selectedItem } = Astro.props;
         aria-expanded='false'
         tabindex='0'
       >
-        <span class='icon-switch icon-switch--menu'
-          ><Icon name='navMobile' class='navbar-icon' /></span
-        >
-        <span class='icon-switch icon-switch--close'
-          ><Icon name='btnClose' class='navbar-icon' /></span
-        >
+        <span class='icon-switch icon-switch--menu'>
+          <Icon name='navMobile' class='navbar-icon' />
+        </span>
+        <span class='icon-switch icon-switch--close'>
+          <Icon name='btnClose' class='navbar-icon' />
+        </span>
       </label>
     </div>
 
@@ -122,28 +122,26 @@ const { selectedItem } = Astro.props;
 
     <!-- Main Navigation Menu - Contains all navigation links -->
     <nav id='site-nav' class='sidebar-nav'>
-      {
-        navigationLinks.map(link => (
-          <a
-            href={link.href}
-            aria-label={link.ariaLabel || link.label}
-            data-label={link.dataLabel || link.label}
-            title={link.label}
-            class:list={[
-              navStyles['nav-link-container'],
-              'nav-link-container',
-              selectedItem === link.id && 'is-current-page',
-            ]}
-            aria-current={selectedItem === link.id ? 'page' : undefined}
-          >
-            <Icon
-              name={link.icon}
-              class:list={[navStyles['nav-link-image'], 'nav-link-image']}
-            />
-            <div class='nav-text'>{link.label}</div>
-          </a>
-        ))
-      }
+      {navigationLinks.map(link => (
+        <a
+          href={link.href}
+          aria-label={link.ariaLabel || link.label}
+          data-label={link.dataLabel || link.label}
+          title={link.label}
+          class:list={[
+            navStyles['nav-link-container'],
+            'nav-link-container',
+            selectedItem === link.id && 'is-current-page',
+          ]}
+          aria-current={selectedItem === link.id ? 'page' : undefined}
+        >
+          <Icon
+            name={link.icon}
+            class:list={[navStyles['nav-link-image'], 'nav-link-image']}
+          />
+          <div class='nav-text'>{link.label}</div>
+        </a>
+      ))}
 
       <!-- Social Links - Mobile Menu Variant (visible inside mobile drawer) -->
       <SocialLinks class:list={[socialsStyles.socials, 'socials--menu']} />

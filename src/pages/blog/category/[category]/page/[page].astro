@@ -101,47 +101,39 @@ const { title, description } = generateCategoryPageMeta(displayCategory, page);
   />
 
   <div class='content-container'>
-    <h1>Page {page} Category {displayCategory}</h1>
+    <h1>
+      Page {page} Category {displayCategory}
+    </h1>
 
     <SearchInput placeholder={`Cari artikel...`} />
     <section class={listing['items-container']}>
       <div class={listing['resouce-items']}>
-        {
-          paginated.map((post: any) => {
-            const hero = getHero(post);
-            const excerpt = getExcerpt(post);
-            const dateLabel = post.date
-              ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
-              : null;
-            return (
-              <PostCard
-                href={`/blog/${post.slug}/`}
-                title={post.data.title}
-                hero={hero}
-                alt={post.data.heroAlt ?? post.data.title}
-                category={getCategory(post)}
-                dateLabel={dateLabel}
-                excerpt={excerpt}
-              />
-            );
-          })
-        }
-
-        {
-          filtered.length === 0 && (
-            <p style='opacity:.8;'>Belum ada tulisan untuk kategori ini.</p>
-          )
-        }
-
-        {
-          filtered.length > pageSize && (
-            <Pagination
-              page={page}
-              totalPages={totalPages}
-              pageHref={pageHref}
+        {paginated.map((post: any) => {
+          const hero = getHero(post);
+          const excerpt = getExcerpt(post);
+          const dateLabel = post.date
+            ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
+            : null;
+          return (
+            <PostCard
+              href={`/blog/${post.slug}/`}
+              title={post.data.title}
+              hero={hero}
+              alt={post.data.heroAlt ?? post.data.title}
+              category={getCategory(post)}
+              dateLabel={dateLabel}
+              excerpt={excerpt}
             />
-          )
-        }
+          );
+        })}
+
+        {filtered.length === 0 && (
+          <p style='opacity:.8;'>Belum ada tulisan untuk kategori ini.</p>
+        )}
+
+        {filtered.length > pageSize && (
+          <Pagination page={page} totalPages={totalPages} pageHref={pageHref} />
+        )}
       </div>
     </section>
   </div>

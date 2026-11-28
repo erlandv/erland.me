@@ -20,7 +20,9 @@ const year = new Date().getFullYear();
 <footer class={styles['site-footer']} aria-label='Site footer'>
   <div class={styles['footer-inner']}>
     <!-- Copyright Notice - Auto-updates year dynamically -->
-    <div class={styles['footer-copy']}>© {year} {SITE_CONFIG.author.name}</div>
+    <div class={styles['footer-copy']}>
+      © {year} {SITE_CONFIG.author.name}
+    </div>
 
     <!-- Powered By Section - Astro framework branding -->
     <div class={styles['footer-powered']}>

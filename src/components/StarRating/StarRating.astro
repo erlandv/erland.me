@@ -51,18 +51,16 @@ import halfStarSvg from '@/icons/rating-half-star.svg?raw';
   aria-label={`Rating: ${ratingValue} out of ${bestRating} stars, based on ${reviewCount} reviews`}
 >
   <div class={styles.stars} aria-hidden='true'>
-    {
-      Array.from({ length: fullStars }).map(() => (
-        <span class={styles.star} set:html={fullStarSvg} />
-      ))
-    }
+    {Array.from({ length: fullStars }).map(() => (
+      <span class={styles.star} set:html={fullStarSvg} />
+    ))}
     {hasHalfStar && <span class={styles.star} set:html={halfStarSvg} />}
   </div>
   <div class={styles.text}>
     <span class={styles.value}>{ratingValue.toFixed(1)}</span>
     <span class={styles.separator}>·</span>
-    <span class={styles.count}
-      >{reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}</span
-    >
+    <span class={styles.count}>
+      {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+    </span>
   </div>
 </div>

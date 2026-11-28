@@ -91,7 +91,7 @@ async function handleCopy(btn: Element) {
   const url = (btn.getAttribute('data-copy') ||
     root.getAttribute('data-url') ||
     location.href) as string;
-  let ok = false;
+  let ok: boolean;
   try {
     interface WindowWithCopyFn extends Window {
       copyToClipboard?: (text: string) => Promise<boolean>;

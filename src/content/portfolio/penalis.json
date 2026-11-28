@@ -1,13 +1,22 @@
 {
   "title": "Penalis",
   "category": "web-development",
-  "desc": "I designed and implemented a lightweight content management workflow so the editorial team can publish quickly and consistently. On the reader side, I built a comments system to enable discussions between writers and readers, including moderation tools and spam mitigation.\n\n The blog UI focuses on clarity and readability, while the backend and database are structured to keep authoring and comment activity reliable and maintainable over time.",
+  "desc": "Penalis is an Indonesian literary community platform for essays, short prose, and poetry. I built Penalis Platform, a custom WordPress plugin with a self-service React and TypeScript writer dashboard, a TipTap editor, and an editorial curation console—complete with email OTP verification, 24-hour #KalimatHariIni micro-quotes, Canvas 2D share cards, and native engagement tools that replaced five third-party plugins.\n\nTo support offline literary gatherings, I also built Penalis Event for zero-friction registration, instant bearer-token QR e-tickets, and a browser-based camera check-in scanner backed by atomic MySQL locking, alongside custom login hardening and cache-safe REST endpoints tuned for production.",
   "highlights": [
-    "Custom content management flow for a faster editorial cadence.",
-    "Native comments with moderation and anti-spam controls.",
-    "Reader-first blog UI (readability, hierarchy, and UX polish).",
-    "Backend/database managed for authoring operations and comment integrity."
+    "Self-service React 19 + TipTap writer dashboard and editorial curation console with a multi-stage review workflow.",
+    "Concurrency-safe review decisions, OTP verification, and event seat quotas backed by MySQL advisory locks and transactions.",
+    "Built-in community & reader features: #KalimatHariIni 24-hour quotes, Canvas 2D social share cards, reactions, cache-safe views counter, and auto-TOC.",
+    "Zero-friction offline event registration with SHA-256 bearer QR e-tickets and a camera-based staff check-in scanner.",
+    "Custom login hardening and cache-safe REST APIs engineered for Nginx, PHP-FPM, and page-cached production environments."
   ],
-  "tech": ["Node.js", "TypeScript", "Vite", "CSS", "PostgreSQL", "Astro"],
-  "order": 3
+  "tech": [
+    "PHP",
+    "React",
+    "TypeScript",
+    "Vite",
+    "MySQL",
+    "CSS",
+    "Nginx"
+  ],
+  "order": 2
 }

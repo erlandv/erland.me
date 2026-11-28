@@ -44,40 +44,32 @@ const paragraphs: string[] =
 
   <!-- Project Description - Supports multi-paragraph text (split by double newlines) -->
   <div class:list={[styles['project-desc']]}>
-    {
-      paragraphs.length > 0 ? (
-        paragraphs.map((p: string) => <p>{p}</p>)
-      ) : (
-        <p>{desc}</p>
-      )
-    }
+    {paragraphs.length > 0 ? (
+      paragraphs.map((p: string) => <p>{p}</p>)
+    ) : (
+      <p>{desc}</p>
+    )}
   </div>
 
-  {
-    /* Conditional: Project Highlights Section (only if highlights array provided) */
-  }
-  {
-    highlights.length > 0 && (
-      <>
-        <h3>Highlights</h3>
-        <div class:list={[styles['project-desc'], styles['project-desc-list']]}>
-          <ul role='list'>
-            {highlights.map((item: string) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </>
-    )
-  }
+  {/* Conditional: Project Highlights Section (only if highlights array provided) */}
+  {highlights.length > 0 && (
+    <>
+      <h3>Highlights</h3>
+      <div class:list={[styles['project-desc'], styles['project-desc-list']]}>
+        <ul role='list'>
+          {highlights.map((item: string) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )}
 
   <!-- Technologies Section - Chips/badges display -->
   <div class={styles['mini-label-white']}>Technologies &amp; tools</div>
   <div class={styles['chips-container']}>
-    {
-      tech.map((techItem: string) => (
-        <div class={styles['single-chip']}>{techItem}</div>
-      ))
-    }
+    {tech.map((techItem: string) => (
+      <div class={styles['single-chip']}>{techItem}</div>
+    ))}
   </div>
 </div>
