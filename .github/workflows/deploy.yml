@@ -162,54 +162,54 @@ jobs:
       # Re-comment them after the migration is complete
       # Requires temporary GitHub Secrets: NEW_SSH_HOST, NEW_SSH_PORT, NEW_SSH_USER
       # ---------------------------------------------------------------------------
-      - name: Add NEW server to known_hosts
-        run: |
-          set -euo pipefail
-          ssh-keyscan -T 60 -p "${{ secrets.NEW_SSH_PORT }}" -H "${{ secrets.NEW_SSH_HOST }}" >> ~/.ssh/known_hosts
-          chmod 644 ~/.ssh/known_hosts
-
-      - name: Rsync dist to NEW server
-        env:
-          REL_PATH: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          ssh -p "${{ secrets.NEW_SSH_PORT }}" $SSH_OPTS \
-            "${{ secrets.NEW_SSH_USER }}@${{ secrets.NEW_SSH_HOST }}" \
-            "mkdir -p '${{ vars.DEPLOY_BASE_DIR }}/releases/${REL_PATH}'"
-          RSYNC_OPTS="-az --delete-delay --partial --mkpath --info=stats2,progress2"
-          RSYNC_OPTS="$RSYNC_OPTS --exclude='.DS_Store' --exclude='*.map' --exclude='Thumbs.db'"
-          rsync $RSYNC_OPTS \
-            -e "ssh -p ${{ secrets.NEW_SSH_PORT }} $SSH_OPTS" \
-            ./dist/ "${{ secrets.NEW_SSH_USER }}@${{ secrets.NEW_SSH_HOST }}:${{ vars.DEPLOY_BASE_DIR }}/releases/${REL_PATH}/"
-
-      - name: Activate new release on NEW server (symlink swap)
-        env:
-          REL_PATH: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          ssh -p "${{ secrets.NEW_SSH_PORT }}" $SSH_OPTS \
-            "${{ secrets.NEW_SSH_USER }}@${{ secrets.NEW_SSH_HOST }}" \
-            bash -s -- "${{ env.CURRENT_LINK }}" "${{ env.RELEASES_DIR }}/${REL_PATH}" <<'REMOTE'
-          set -euo pipefail
-          CURRENT_LINK="$1"
-          TARGET_RELEASE="$2"
-          NEXT_LINK="${CURRENT_LINK}_new"
-
-          if [ -d "$CURRENT_LINK" ] && [ ! -L "$CURRENT_LINK" ]; then
-            LEGACY_LINK="${CURRENT_LINK}.legacy.$(date +%s)"
-            mv -- "$CURRENT_LINK" "$LEGACY_LINK"
-            echo "Migrated legacy current directory to $LEGACY_LINK"
-          fi
-
-          if [ -e "$NEXT_LINK" ] && [ ! -L "$NEXT_LINK" ]; then
-            echo "Refusing to replace non-symlink staging path: $NEXT_LINK" >&2
-            exit 1
-          fi
-
-          rm -f -- "$NEXT_LINK"
-          ln -s -- "$TARGET_RELEASE" "$NEXT_LINK"
-          mv -Tf -- "$NEXT_LINK" "$CURRENT_LINK"
-          REMOTE
+      #- name: Add NEW server to known_hosts
+      #  run: |
+      #    set -euo pipefail
+      #    ssh-keyscan -T 60 -p "${{ secrets.NEW_SSH_PORT }}" -H "${{ secrets.NEW_SSH_HOST }}" >> ~/.ssh/known_hosts
+      #    chmod 644 ~/.ssh/known_hosts
+      #
+      #- name: Rsync dist to NEW server
+      #  env:
+      #    REL_PATH: ${{ github.sha }}
+      #  run: |
+      #    set -euo pipefail
+      #    ssh -p "${{ secrets.NEW_SSH_PORT }}" $SSH_OPTS \
+      #      "${{ secrets.NEW_SSH_USER }}@${{ secrets.NEW_SSH_HOST }}" \
+      #      "mkdir -p '${{ vars.DEPLOY_BASE_DIR }}/releases/${REL_PATH}'"
+      #    RSYNC_OPTS="-az --delete-delay --partial --mkpath --info=stats2,progress2"
+      #    RSYNC_OPTS="$RSYNC_OPTS --exclude='.DS_Store' --exclude='*.map' --exclude='Thumbs.db'"
+      #    rsync $RSYNC_OPTS \
+      #      -e "ssh -p ${{ secrets.NEW_SSH_PORT }} $SSH_OPTS" \
+      #      ./dist/ "${{ secrets.NEW_SSH_USER }}@${{ secrets.NEW_SSH_HOST }}:${{ vars.DEPLOY_BASE_DIR }}/releases/${REL_PATH}/"
+      #
+      #- name: Activate new release on NEW server (symlink swap)
+      #  env:
+      #    REL_PATH: ${{ github.sha }}
+      #  run: |
+      #    set -euo pipefail
+      #    ssh -p "${{ secrets.NEW_SSH_PORT }}" $SSH_OPTS \
+      #      "${{ secrets.NEW_SSH_USER }}@${{ secrets.NEW_SSH_HOST }}" \
+      #      bash -s -- "${{ env.CURRENT_LINK }}" "${{ env.RELEASES_DIR }}/${REL_PATH}" <<'REMOTE'
+      #    set -euo pipefail
+      #    CURRENT_LINK="$1"
+      #    TARGET_RELEASE="$2"
+      #    NEXT_LINK="${CURRENT_LINK}_new"
+      #
+      #    if [ -d "$CURRENT_LINK" ] && [ ! -L "$CURRENT_LINK" ]; then
+      #      LEGACY_LINK="${CURRENT_LINK}.legacy.$(date +%s)"
+      #      mv -- "$CURRENT_LINK" "$LEGACY_LINK"
+      #      echo "Migrated legacy current directory to $LEGACY_LINK"
+      #    fi
+      #
+      #    if [ -e "$NEXT_LINK" ] && [ ! -L "$NEXT_LINK" ]; then
+      #      echo "Refusing to replace non-symlink staging path: $NEXT_LINK" >&2
+      #      exit 1
+      #    fi
+      #
+      #    rm -f -- "$NEXT_LINK"
+      #    ln -s -- "$TARGET_RELEASE" "$NEXT_LINK"
+      #    mv -Tf -- "$NEXT_LINK" "$CURRENT_LINK"
+      #    REMOTE
       # ---------------------------------------------------------------------------
 
       # --- Reload Nginx ---
