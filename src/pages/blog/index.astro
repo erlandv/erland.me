@@ -74,14 +74,44 @@ const getCategory = (post: any) => post.data?.category ?? null;
     <section class={listing['items-container']}>
       <!-- Default paginated posts (shown when not searching) -->
       <div id='default-posts' class={listing['resouce-items']}>
-        {
-          paginated.map(post => {
-            const hero = getHero(post);
-            const excerpt = getExcerpt(post);
-            const dateLabel = post.date
-              ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
-              : null;
-            return (
+        {paginated.map(post => {
+          const hero = getHero(post);
+          const excerpt = getExcerpt(post);
+          const dateLabel = post.date
+            ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
+            : null;
+          return (
+            <PostCard
+              href={`/blog/${post.slug}/`}
+              title={post.data.title}
+              hero={hero}
+              alt={post.data.heroAlt ?? post.data.title}
+              category={getCategory(post)}
+              dateLabel={dateLabel}
+              excerpt={excerpt}
+            />
+          );
+        })}
+
+        {posts.length === 0 && (
+          <p style='opacity:.8;'>There are no articles to read yet</p>
+        )}
+      </div>
+
+      <!-- All posts for search (hidden, used for filtering) -->
+      <div
+        id='all-posts-container'
+        class={listing['resouce-items']}
+        style='display: none;'
+      >
+        {posts.map(post => {
+          const hero = getHero(post);
+          const excerpt = getExcerpt(post);
+          const dateLabel = post.date
+            ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
+            : null;
+          return (
+            <div class='searchable-post' data-slug={post.slug}>
               <PostCard
                 href={`/blog/${post.slug}/`}
                 title={post.data.title}
@@ -91,45 +121,9 @@ const getCategory = (post: any) => post.data?.category ?? null;
                 dateLabel={dateLabel}
                 excerpt={excerpt}
               />
-            );
-          })
-        }
-
-        {
-          posts.length === 0 && (
-            <p style='opacity:.8;'>There are no articles to read yet</p>
-          )
-        }
-      </div>
-
-      <!-- All posts for search (hidden, used for filtering) -->
-      <div
-        id='all-posts-container'
-        class={listing['resouce-items']}
-        style='display: none;'
-      >
-        {
-          posts.map(post => {
-            const hero = getHero(post);
-            const excerpt = getExcerpt(post);
-            const dateLabel = post.date
-              ? post.date.toLocaleDateString('id-ID', { dateStyle: 'medium' })
-              : null;
-            return (
-              <div class='searchable-post' data-slug={post.slug}>
-                <PostCard
-                  href={`/blog/${post.slug}/`}
-                  title={post.data.title}
-                  hero={hero}
-                  alt={post.data.heroAlt ?? post.data.title}
-                  category={getCategory(post)}
-                  dateLabel={dateLabel}
-                  excerpt={excerpt}
-                />
-              </div>
-            );
-          })
-        }
+            </div>
+          );
+        })}
       </div>
 
       <!-- Search results container (cloned posts will be placed here) -->
@@ -137,8 +131,7 @@ const getCategory = (post: any) => post.data?.category ?? null;
         id='search-results-grid'
         class={listing['resouce-items']}
         style='display: none;'
-      >
-      </div>
+      ></div>
 
       <!-- No results message -->
       <div
@@ -152,11 +145,9 @@ const getCategory = (post: any) => post.data?.category ?? null;
 
     <!-- Pagination controls (hidden during search) -->
     <div id='pagination-container'>
-      {
-        posts.length > pageSize && (
-          <Pagination page={page} totalPages={totalPages} pageHref={pageHref} />
-        )
-      }
+      {posts.length > pageSize && (
+        <Pagination page={page} totalPages={totalPages} pageHref={pageHref} />
+      )}
     </div>
   </div>
 

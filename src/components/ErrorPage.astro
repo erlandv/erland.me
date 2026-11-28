@@ -68,9 +68,7 @@ const { errorCode, errorTitle, errorMessage, title, description } = Astro.props;
                 <h2 class={err['error-subtitle']}>{errorTitle}</h2>
 
                 <!-- Error Description Message -->
-                <p class={err['error-description']}>
-                  {errorMessage}
-                </p>
+                <p class={err['error-description']}>{errorMessage}</p>
 
                 <!-- Error Actions - Buttons and links -->
                 <div class={err['error-actions']}>

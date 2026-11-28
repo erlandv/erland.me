@@ -43,29 +43,27 @@ const {
 } = Astro.props as Props;
 ---
 
-{
-  isRemoteHero(image) ? (
-    // Remote R2 URL — plain img tag, Cloudflare CDN handles delivery
-    <img
-      src={image}
-      alt={alt}
-      width={width}
-      height={height}
-      loading={loading}
-      fetchpriority={fetchpriority}
-      class='hero-image'
-      decoding='async'
-    />
-  ) : (
-    // Local ImageMetadata — Astro optimizes with responsive srcset
-    <Image
-      src={image as ImageMetadata}
-      alt={alt}
-      loading={loading}
-      widths={widths}
-      sizes={sizes}
-      fetchpriority={fetchpriority}
-      class='hero-image'
-    />
-  )
-}
+{isRemoteHero(image) ? (
+  // Remote R2 URL — plain img tag, Cloudflare CDN handles delivery
+  <img
+    src={image}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    class='hero-image'
+    decoding='async'
+  />
+) : (
+  // Local ImageMetadata — Astro optimizes with responsive srcset
+  <Image
+    src={image as ImageMetadata}
+    alt={alt}
+    loading={loading}
+    widths={widths}
+    sizes={sizes}
+    fetchpriority={fetchpriority}
+    class='hero-image'
+  />
+)}

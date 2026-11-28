@@ -124,23 +124,21 @@ const platformShareUrls = sharePlatforms.map(platform => ({
 
     <!-- Fallback Share Buttons - Platform-specific share links (always visible) -->
     <div class={styles['share__fallback']}>
-      {
-        platformShareUrls.map(({ platform, href }) => (
-          <a
-            class={styles['share__btn']}
-            href={href}
-            target='_blank'
-            rel='nofollow noopener noreferrer'
-            aria-label={platform.ariaLabel}
-          >
-            <Icon
-              name={platform.icon}
-              class={styles['share__icon']}
-              ariaLabel={platform.name}
-            />
-          </a>
-        ))
-      }
+      {platformShareUrls.map(({ platform, href }) => (
+        <a
+          class={styles['share__btn']}
+          href={href}
+          target='_blank'
+          rel='nofollow noopener noreferrer'
+          aria-label={platform.ariaLabel}
+        >
+          <Icon
+            name={platform.icon}
+            class={styles['share__icon']}
+            ariaLabel={platform.name}
+          />
+        </a>
+      ))}
     </div>
   </div>
 </section>

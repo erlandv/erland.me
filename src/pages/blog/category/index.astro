@@ -106,81 +106,75 @@ const categories = Array.from(categoriesMap.values()).sort(
 
     <section class={listing['items-container']}>
       <div class={categoryIndex['category-grid']}>
-        {
-          categories.map(c => (
-            <a
-              href={`/blog/category/${c.slug}/`}
-              class={categoryIndex['category-card']}
-            >
-              <div class={categoryIndex['category-card__inner']}>
-                {c.hero ? (
-                  <div class={categoryIndex['category-card__thumb']}>
-                    <img
-                      src={c.hero}
-                      alt={c.name}
-                      class={categoryIndex['category-card__img']}
-                      loading='lazy'
-                    />
-                  </div>
-                ) : (
-                  <div class={categoryIndex['category-card__thumb']}>
-                    <div
-                      class={categoryIndex['category-card__thumb--placeholder']}
-                    />
+        {categories.map(c => (
+          <a
+            href={`/blog/category/${c.slug}/`}
+            class={categoryIndex['category-card']}
+          >
+            <div class={categoryIndex['category-card__inner']}>
+              {c.hero ? (
+                <div class={categoryIndex['category-card__thumb']}>
+                  <img
+                    src={c.hero}
+                    alt={c.name}
+                    class={categoryIndex['category-card__img']}
+                    loading='lazy'
+                  />
+                </div>
+              ) : (
+                <div class={categoryIndex['category-card__thumb']}>
+                  <div
+                    class={categoryIndex['category-card__thumb--placeholder']}
+                  />
+                </div>
+              )}
+
+              <div class={categoryIndex['category-card__body']}>
+                <div class={categoryIndex['category-card__header']}>
+                  <h2 class={categoryIndex['category-card__title']}>
+                    {c.name}
+                  </h2>
+                  <p class={categoryIndex['category-card__count']}>
+                    {c.count} {c.count === 1 ? 'artikel' : 'artikel'}
+                  </p>
+                </div>
+
+                {c.latest && (
+                  <div class={categoryIndex['category-card__latest']}>
+                    <span class={categoryIndex['category-card__latest-label']}>
+                      Latest Post:
+                    </span>
+                    <p class={categoryIndex['category-card__latest-title']}>
+                      {c.latest.title}
+                    </p>
+                    {c.latest.date && (
+                      <p class={categoryIndex['category-card__latest-date']}>
+                        {c.latest.date.toLocaleDateString('id-ID', {
+                          dateStyle: 'medium',
+                        })}
+                      </p>
+                    )}
                   </div>
                 )}
 
-                <div class={categoryIndex['category-card__body']}>
-                  <div class={categoryIndex['category-card__header']}>
-                    <h2 class={categoryIndex['category-card__title']}>
-                      {c.name}
-                    </h2>
-                    <p class={categoryIndex['category-card__count']}>
-                      {c.count} {c.count === 1 ? 'artikel' : 'artikel'}
-                    </p>
-                  </div>
-
-                  {c.latest && (
-                    <div class={categoryIndex['category-card__latest']}>
-                      <span
-                        class={categoryIndex['category-card__latest-label']}
-                      >
-                        Latest Post:
-                      </span>
-                      <p class={categoryIndex['category-card__latest-title']}>
-                        {c.latest.title}
-                      </p>
-                      {c.latest.date && (
-                        <p class={categoryIndex['category-card__latest-date']}>
-                          {c.latest.date.toLocaleDateString('id-ID', {
-                            dateStyle: 'medium',
-                          })}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  <div class={categoryIndex['category-card__footer']}>
-                    <span class={categoryIndex['category-card__link']}>
-                      View all posts
-                      <Icon
-                        name='blogReadmore'
-                        class={categoryIndex['category-card__link-icon']}
-                      />
-                    </span>
-                  </div>
+                <div class={categoryIndex['category-card__footer']}>
+                  <span class={categoryIndex['category-card__link']}>
+                    View all posts
+                    <Icon
+                      name='blogReadmore'
+                      class={categoryIndex['category-card__link-icon']}
+                    />
+                  </span>
                 </div>
               </div>
-            </a>
-          ))
-        }
+            </div>
+          </a>
+        ))}
       </div>
 
-      {
-        categories.length === 0 && (
-          <p style='opacity:.8;'>Tidak ada kategori yang tersedia.</p>
-        )
-      }
+      {categories.length === 0 && (
+        <p style='opacity:.8;'>Tidak ada kategori yang tersedia.</p>
+      )}
     </section>
   </div>
 </SiteLayout>

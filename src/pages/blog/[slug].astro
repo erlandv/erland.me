@@ -80,26 +80,24 @@ const jsonLd = blogPostingJsonLd({
     <!-- Article Header - Hero image, title, and metadata -->
     <header class='article-header'>
       {/* Hero image with fallback to default hero */}
-      {
-        hero ? (
-          <HeroImage
-            image={hero}
-            alt={heroAlt}
-            loading='eager'
-            fetchpriority='high'
-          />
-        ) : (
-          <img
-            src={DEFAULT_HERO_PATH}
-            alt={heroAlt}
-            width={512}
-            height={512}
-            class='hero-image'
-            loading='eager'
-            fetchpriority='high'
-          />
-        )
-      }
+      {hero ? (
+        <HeroImage
+          image={hero}
+          alt={heroAlt}
+          loading='eager'
+          fetchpriority='high'
+        />
+      ) : (
+        <img
+          src={DEFAULT_HERO_PATH}
+          alt={heroAlt}
+          width={512}
+          height={512}
+          class='hero-image'
+          loading='eager'
+          fetchpriority='high'
+        />
+      )}
 
       <!-- Article Title -->
       <h1 style='font-size: clamp(2rem, 5.5vw + 0.25rem, 3rem);'>
@@ -107,43 +105,40 @@ const jsonLd = blogPostingJsonLd({
       </h1>
 
       {/* Conditional: Article metadata (category and/or publish date) */}
-      {
-        (frontmatter.category || frontmatter.publishDate) && (
-          <div class={blogStyles['blog-post__meta']}>
-            {frontmatter.category && (
-              <div class={blogStyles['blog-post__meta-item']}>
-                <Icon
-                  name='blogTags'
-                  class={blogStyles['blog-post__meta-icon']}
-                />
-                <a
-                  href={`/blog/category/${(await import('@lib/content/blog')).slugifyCategory(String(frontmatter.category))}/`}
-                  class={blogStyles['blog-post__meta-text']}
-                >
-                  {frontmatter.category}
-                </a>
-              </div>
-            )}
-            {frontmatter.publishDate && (
-              <div class={blogStyles['blog-post__meta-item']}>
-                <Icon
-                  name='blogDate'
-                  class={blogStyles['blog-post__meta-icon']}
-                />
-                <time
-                  datetime={new Date(frontmatter.publishDate).toISOString()}
-                  class={blogStyles['blog-post__meta-text']}
-                >
-                  {new Date(frontmatter.publishDate).toLocaleDateString(
-                    'id-ID',
-                    { dateStyle: 'medium' },
-                  )}
-                </time>
-              </div>
-            )}
-          </div>
-        )
-      }
+      {(frontmatter.category || frontmatter.publishDate) && (
+        <div class={blogStyles['blog-post__meta']}>
+          {frontmatter.category && (
+            <div class={blogStyles['blog-post__meta-item']}>
+              <Icon
+                name='blogTags'
+                class={blogStyles['blog-post__meta-icon']}
+              />
+              <a
+                href={`/blog/category/${(await import('@lib/content/blog')).slugifyCategory(String(frontmatter.category))}/`}
+                class={blogStyles['blog-post__meta-text']}
+              >
+                {frontmatter.category}
+              </a>
+            </div>
+          )}
+          {frontmatter.publishDate && (
+            <div class={blogStyles['blog-post__meta-item']}>
+              <Icon
+                name='blogDate'
+                class={blogStyles['blog-post__meta-icon']}
+              />
+              <time
+                datetime={new Date(frontmatter.publishDate).toISOString()}
+                class={blogStyles['blog-post__meta-text']}
+              >
+                {new Date(frontmatter.publishDate).toLocaleDateString('id-ID', {
+                  dateStyle: 'medium',
+                })}
+              </time>
+            </div>
+          )}
+        </div>
+      )}
     </header>
 
     <!-- Article Content - Markdown rendered with custom image component -->

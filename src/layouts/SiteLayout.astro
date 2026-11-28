@@ -87,21 +87,17 @@ const {
     <!-- Skip to Content Link - Accessibility feature for keyboard navigation -->
     <SkipToContent />
 
-    {
-      /* Google Tag Manager NoScript Fallback - For users with JavaScript disabled (production only) */
-    }
-    {
-      import.meta.env.PROD && isProductionSite() && GTM_ID && (
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height='0'
-            width='0'
-            style='display:none;visibility:hidden'
-          />
-        </noscript>
-      )
-    }
+    {/* Google Tag Manager NoScript Fallback - For users with JavaScript disabled (production only) */}
+    {import.meta.env.PROD && isProductionSite() && GTM_ID && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+          height='0'
+          width='0'
+          style='display:none;visibility:hidden'
+        />
+      </noscript>
+    )}
 
     <!-- Theme Toggle - Floating button (visible on body, separate from sidebar) -->
     <div class='theme-toggle-container theme-toggle-container--body'>
@@ -110,9 +106,7 @@ const {
 
     <!-- Main Content Container - Houses sidebar and page content -->
     <div class='content'>
-      {
-        /* Conditional: Sidebar Components (hidden on pages with showSidebar=false) */
-      }
+      {/* Conditional: Sidebar Components (hidden on pages with showSidebar=false) */}
       {showSidebar && <Sidebar selectedItem={selectedItem} />}
       {showSidebar && <SidebarController />}
       {showSidebar && <SidebarToggleButton />}

@@ -33,11 +33,9 @@ import PortfolioCategoryCard from '@components/PortfolioCategoryCard.astro';
 
   <!-- Portfolio Categories Section -->
   <div class={pf['projects-section']}>
-    {
-      projectCategories.map(project => (
-        <PortfolioCategoryCard project={project} />
-      ))
-    }
+    {projectCategories.map(project => (
+      <PortfolioCategoryCard project={project} />
+    ))}
   </div>
   <!-- End of Portfolio Categories Section -->
 </SiteLayout>

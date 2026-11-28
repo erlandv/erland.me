@@ -58,39 +58,35 @@ const jsonLd = enableJsonLd ? breadcrumbItemsToJsonLd(items) : null;
 <div class={styles['breadcrumb-container']}>
   <nav aria-label={ariaLabel} class={styles.breadcrumb}>
     <ol class={styles['breadcrumb-list']}>
-      {
-        items.map((item, index) => {
-          const isLast = index === items.length - 1;
-          return (
-            <li class={styles['breadcrumb-item']}>
-              {isLast ? (
-                <span aria-current='page'>{item.label}</span>
-              ) : (
-                <>
-                  <a href={item.href} aria-label={item.ariaLabel ?? item.label}>
-                    {item.label}
-                  </a>
-                  <Icon
-                    name='arrowRight'
-                    class={styles['breadcrumb-separator']}
-                  />
-                </>
-              )}
-            </li>
-          );
-        })
-      }
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class={styles['breadcrumb-item']}>
+            {isLast ? (
+              <span aria-current='page'>{item.label}</span>
+            ) : (
+              <>
+                <a href={item.href} aria-label={item.ariaLabel ?? item.label}>
+                  {item.label}
+                </a>
+                <Icon
+                  name='arrowRight'
+                  class={styles['breadcrumb-separator']}
+                />
+              </>
+            )}
+          </li>
+        );
+      })}
     </ol>
   </nav>
 </div>
 
 <!-- SEO: Structured Data (JSON-LD) for Breadcrumb Navigation -->
-{
-  jsonLd && (
-    <script
-      type='application/ld+json'
-      is:inline
-      set:html={JSON.stringify(jsonLd)}
-    />
-  )
-}
+{jsonLd && (
+  <script
+    type='application/ld+json'
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+)}

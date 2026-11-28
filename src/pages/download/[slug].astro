@@ -78,40 +78,36 @@ const jsonLd = creativeWorkJsonLd({
     <!-- Article Header - Hero image (or placeholder emoji), title, and optional rating -->
     <header class='article-header'>
       {/* Hero image with fallback to default hero */}
-      {
-        hero ? (
-          <HeroImage
-            image={hero}
-            alt={heroAlt}
-            loading='eager'
-            fetchpriority='high'
-          />
-        ) : (
-          <img
-            src={DEFAULT_HERO_PATH}
-            alt={heroAlt}
-            width={512}
-            height={512}
-            class='hero-image'
-            loading='eager'
-            fetchpriority='high'
-          />
-        )
-      }
+      {hero ? (
+        <HeroImage
+          image={hero}
+          alt={heroAlt}
+          loading='eager'
+          fetchpriority='high'
+        />
+      ) : (
+        <img
+          src={DEFAULT_HERO_PATH}
+          alt={heroAlt}
+          width={512}
+          height={512}
+          class='hero-image'
+          loading='eager'
+          fetchpriority='high'
+        />
+      )}
 
       <!-- Article Title -->
       <h1>{data.heading ?? data.title}</h1>
 
       {/* Conditional: Star rating display (if rating data provided) */}
-      {
-        data.rating && (
-          <StarRating
-            ratingValue={data.rating.ratingValue}
-            reviewCount={data.rating.reviewCount}
-            bestRating={data.rating.bestRating}
-          />
-        )
-      }
+      {data.rating && (
+        <StarRating
+          ratingValue={data.rating.ratingValue}
+          reviewCount={data.rating.reviewCount}
+          bestRating={data.rating.bestRating}
+        />
+      )}
     </header>
 
     <!-- Article Content - Markdown rendered with download files table and custom images -->
